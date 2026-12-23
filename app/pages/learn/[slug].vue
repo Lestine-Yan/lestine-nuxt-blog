@@ -23,7 +23,31 @@
           <span v-for="t in article.tags" :key="t" class="text-xs text-gray-400">#{{ t }}</span>
         </div>
       </div>
-      <markdownRenderer v-if="parsed" :value="parsed" />
+      <!-- 正文 + 标题索引：同级 flex 文档流，小屏隐藏索引 -->
+      <div class="flex items-start gap-8">
+        <div class="min-w-0 flex-1">
+          <markdownRenderer v-if="parsed" :value="parsed" />
+        </div>
+
+        <aside
+          v-if="toc.length"
+          class="hidden xl:block sticky top-28 w-44 shrink-0 max-h-[calc(100vh-8rem)] overflow-y-auto border-l border-[#AC9EE5]/40 pl-4"
+          aria-label="文章目录"
+        >
+          <p class="mb-3 text-sm font-bold tracking-[0.15em] text-[#7E6AD0]">目录</p>
+          <nav>
+            <ul>
+              <TocNode
+                v-for="node in tocTree"
+                :key="node.id"
+                :item="node"
+                :active-id="activeId"
+                @select="scrollToHeading"
+              />
+            </ul>
+          </nav>
+        </aside>
+      </div>
     </article>
   </div>
 </template>
@@ -49,4 +73,124 @@ watch(article, async (a) => {
     parsed.value = null
   }
 }, { immediate: true })
+
+// ---- 标题索引（从 AST 中收集 h1-h6，利用 MDC 生成的 heading id 锚点） ----
+interface TocItem {
+  id: string
+  text: string
+  depth: number
+}
+
+interface TocTreeItem extends TocItem {
+  children: TocTreeItem[]
+}
+
+function flattenText(node: any): string {
+  if (!node) return ''
+  if (node.type === 'text') return node.value || ''
+  if (Array.isArray(node.children)) return node.children.map(flattenText).join('')
+  return ''
+}
+
+const toc = computed<TocItem[]>(() => {
+  const items: TocItem[] = []
+  const walk = (node: any) => {
+    if (!node) return
+    if (node.type === 'element' && /^h[1-6]$/.test(node.tag || '')) {
+      const id = node.props?.id
+      const text = flattenText(node).trim()
+      if (id && text) items.push({ id: String(id), text, depth: Number(node.tag[1]) })
+    }
+    if (Array.isArray(node.children)) node.children.forEach(walk)
+  }
+  walk(parsed.value?.body)
+  return items
+})
+
+// 将扁平标题按层级组成树，供递归组件渲染缩进与引导线
+const tocTree = computed<TocTreeItem[]>(() => {
+  const roots: TocTreeItem[] = []
+  const stack: TocTreeItem[] = []
+  for (const item of toc.value) {
+    const node: TocTreeItem = { ...item, children: [] }
+    while (stack.length && stack[stack.length - 1].depth >= node.depth) stack.pop()
+    if (stack.length) stack[stack.length - 1].children.push(node)
+    else roots.push(node)
+    stack.push(node)
+  }
+  return roots
+})
+
+// 滚动监听：当前视口上方最近的标题高亮
+const activeId = ref('')
+let scrollTicking = false
+
+function updateActiveHeading() {
+  if (!import.meta.client) return
+  const headings = toc.value
+    .map((item) => document.getElementById(item.id))
+    .filter((el): el is HTMLElement => !!el)
+  if (!headings.length) {
+    activeId.value = ''
+    return
+  }
+  const offset = 128
+  let current = headings[0].id
+  for (const el of headings) {
+    if (el.getBoundingClientRect().top <= offset) current = el.id
+    else break
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    current = headings[headings.length - 1].id
+  }
+  activeId.value = current
+}
+
+function onWindowScroll() {
+  if (scrollTicking) return
+  scrollTicking = true
+  requestAnimationFrame(() => {
+    updateActiveHeading()
+    scrollTicking = false
+  })
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', onWindowScroll, { passive: true })
+  window.addEventListener('resize', onWindowScroll)
+  updateActiveHeading()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onWindowScroll)
+  window.removeEventListener('resize', onWindowScroll)
+})
+
+// AST 更新并渲染完成后重新计算当前标题
+watch(toc, async () => {
+  await nextTick()
+  updateActiveHeading()
+})
+
+function scrollToHeading(id: string) {
+  const el = document.getElementById(id)
+  if (!el) return
+  activeId.value = id
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+  history.replaceState(null, '', `#${id}`)
+}
+
 </script>
+
+<style scoped>
+/* 标题锚点跳转时留出上方呼吸空间 */
+:deep(h1),
+:deep(h2),
+:deep(h3),
+:deep(h4),
+:deep(h5),
+:deep(h6) {
+  scroll-margin-top: 2rem;
+}
+</style>
