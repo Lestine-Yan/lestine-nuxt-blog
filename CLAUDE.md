@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Lestine's personal blog (ilestine.cn), built with Nuxt 4 (v4.3.1) and Vue 3. **随笔 (articles) are authored in Markdown and served by the Margaret API** (a separate backend), fetched client-side at runtime; the markdown is parsed with `@nuxtjs/mdc`'s `parseMarkdown` and rendered via `MDCRenderer` + 24 custom `Prose*.vue` overrides. The site is deployed in mainland China with ICP备案 (赣ICP备2026007056号-1).
+Lestine's personal blog (ilestine.cn), built with Nuxt 4 (v4.3.1) and Vue 3. **随笔 (articles) and 歌曲感想 (song write-ups) are authored in Markdown and served by the Margaret API** (a separate backend), fetched client-side at runtime; the markdown is parsed with `@nuxtjs/mdc`'s `parseMarkdown` and rendered via `MDCRenderer` + 24 custom `Prose*.vue` overrides. The site also ships a global music player fed by the same API. It is deployed in mainland China with ICP备案 (赣ICP备2026007056号-1).
 
 This is a **pre-rendered static site** - `nuxt.config.ts` sets `ssr: true` with `nitro.preset: 'static'`. There is no Nuxt runtime backend; pages are generated into `.output/public/` at build time and served as static files by the host Nginx. Nginx also reverse-proxies `/api/` to the Margaret API and provides SPA fallback for the dynamic article route (`/learn/[slug]`) on direct load/refresh.
 
