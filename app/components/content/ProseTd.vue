@@ -1,5 +1,5 @@
 <template>
-  <td class="px-4 py-3 text-gray-700">
+  <td class="px-4 py-3 text-ink-body">
     <slot />
   </td>
 </template>

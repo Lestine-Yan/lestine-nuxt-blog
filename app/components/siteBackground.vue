@@ -7,7 +7,7 @@
           <!-- 非轴网格线：固定 64px 间距，较淡虚线 -->
           <line v-for="l in grid.vlines" :key="`v${l.k}`" class="grid" :x1="l.x" :y1="0" :x2="l.x" :y2="viewH" />
           <line v-for="l in grid.hlines" :key="`h${l.k}`" class="grid" :x1="0" :y1="l.y" :x2="viewW" :y2="l.y" />
-          <!-- x / y 轴：k=0 两条加重虚线，保留原色 #AC9EE5 -->
+          <!-- x / y 轴：k=0 两条加重虚线，使用 accent-bright 令牌 -->
           <line class="axis" :x1="0" :y1="grid.cy" :x2="viewW" :y2="grid.cy" />
           <line class="axis" :x1="grid.cx" :y1="0" :x2="grid.cx" :y2="viewH" />
           <!-- 全部网格交点：深色小圆点（仅比虚线宽略大） -->
@@ -86,7 +86,11 @@ const T_RETAIN = 2600      // 尾迹保留时长（ms）
 const MAX_TRAIL = 300      // 单只小猪尾迹最大点数
 const TRAIL_BANDS = 8      // 尾迹透明度分桶数（实现逐渐消失）
 const DASH = [6, 6]        // 尾迹虚线
-const AXIS_COLOR = '#AC9EE5'
+let TRAIL_COLOR = ''
+function readTokenColor(name) {
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+  return value ? `rgb(${value})` : ''
+}
 const FACES_LEFT = true    // pigrun.webp 默认朝向；朝右移动时镜像
 
 const TRAJECTORIES = ['rose', 'cardioid', 'lemniscate', 'astroid', 'spiral']
@@ -226,7 +230,7 @@ function drawTrail(p) {
   const band = Math.max(1, Math.floor(n / TRAIL_BANDS))
   ctx.setLineDash(DASH)
   ctx.lineWidth = 1.5
-  ctx.strokeStyle = AXIS_COLOR
+  ctx.strokeStyle = TRAIL_COLOR
   // 按 age 分桶，新→旧 透明度高→低，实现「逐渐消失」；桶内虚线连续
   for (let b = 0; b < TRAIL_BANDS; b++) {
     const start = b * band
@@ -330,7 +334,7 @@ function makeSymbol(initial, now) {
     spinDur: 8 + symRng() * 10,                    // 8–18s 自转一圈
     spinDir: symRng() > 0.5 ? 1 : -1,
     size: 18 + symRng() * 20,                      // 18–38px 字号
-    color: symRng() > 0.5 ? '#AC9EE5' : '#7E6AD0',
+    color: symRng() > 0.5 ? 'var(--accent-bright)' : 'var(--accent)',
     maxOpacity: 0.45 + symRng() * 0.25,            // 0.45–0.7
     delay,                                         // CSS animation-delay（initial 为负）
     expireAt: now + (driftDur + delay) * 1000,     // 到期回收时间戳（ms）
@@ -369,6 +373,7 @@ function spinStyle(sym) {
 // 不依赖 animationend 事件；与 CSS 动画共享暂停/恢复语义）
 
 onMounted(() => {
+  TRAIL_COLOR = readTokenColor('--accent-bright')
   reduceMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ctx = cv.value.getContext('2d')
   setupCanvas()
@@ -412,7 +417,7 @@ onBeforeUnmount(() => {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: rgb(var(--paper));
 }
 
 .axes {
@@ -430,7 +435,7 @@ onBeforeUnmount(() => {
 
 .axis {
   fill: none;
-  stroke: #ac9ee5;
+  stroke: rgb(var(--accent-bright));
   stroke-width: 1;
   stroke-dasharray: 16 10;
   stroke-opacity: 0.9;
@@ -438,19 +443,19 @@ onBeforeUnmount(() => {
 
 .grid {
   fill: none;
-  stroke: #ac9ee5;
+  stroke: rgb(var(--accent-bright));
   stroke-width: 1;
   stroke-dasharray: 4 6;
   stroke-opacity: 0.4;
 }
 
 .dot {
-  fill: #7e6ad0;
+  fill: rgb(var(--accent));
   fill-opacity: 0.55;
 }
 
 .label {
-  fill: #ac9ee5;
+  fill: rgb(var(--accent-bright));
   fill-opacity: 0.7;
   font-size: 10px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

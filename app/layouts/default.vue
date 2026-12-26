@@ -9,14 +9,14 @@
   </div>
   <div>
     <!-- 脚注 -->
-    <footer class="w-full py-6 bg-transparent text-black">
+    <footer class="w-full py-6 bg-transparent text-ink">
       <div class="container mx-auto px-4 text-center">
         <p class="mb-2">© {{ new Date().getFullYear() }} Lestine Blog. All rights reserved.</p>
         <div class="flex justify-center items-center">
-          <a href="https://beian.miit.gov.cn/" target="_blank" class="text-black hover:underline mx-2">
+          <a href="https://beian.miit.gov.cn/" target="_blank" class="text-ink hover:underline mx-2">
             <p class="text-md">赣ICP备2026007056号-1</p>
           </a>
-          <a href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank" class="flex text-black hover:underline mx-2">
+          <a href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank" class="flex text-ink hover:underline mx-2">
             <img src="/images/logo.png" alt="logo" class="w-5 h-5 mr-1" />
             <p class="text-md">赣公网安备36073202360995号</p>
           </a>

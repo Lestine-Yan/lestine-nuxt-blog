@@ -1,6 +1,6 @@
 <template>
   <windowFrame>
-    <h1 class="text-4xl font-bold text-center text-[#7E6AD0] tracking-[0.15em] mb-10">友人帐</h1>
+    <h1 class="text-4xl font-bold text-center text-accent tracking-[0.15em] mb-10">友人帐</h1>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
       <friendCard
         v-for="friend in friendLink"

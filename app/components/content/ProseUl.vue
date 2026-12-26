@@ -1,5 +1,5 @@
 <template>
-  <ul class="my-5 space-y-2 pl-6 text-gray-800 list-disc marker:text-[#AC9EE5]">
+  <ul class="my-5 space-y-2 pl-6 text-ink-body list-disc marker:text-accent-bright">
     <slot />
   </ul>
 </template>

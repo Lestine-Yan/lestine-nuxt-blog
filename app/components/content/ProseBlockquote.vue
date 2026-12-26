@@ -1,5 +1,5 @@
 <template>
-  <blockquote class="my-6 pl-5 pr-4 py-3 border-l-[3px] border-[#AC9EE5] bg-[#FBF5FE] rounded-r-lg text-gray-700 italic">
+  <blockquote class="my-6 pl-5 pr-4 py-3 border-l-[3px] border-accent-bright bg-accent-soft/50 rounded-r-lg text-ink-body italic">
     <slot />
   </blockquote>
 </template>

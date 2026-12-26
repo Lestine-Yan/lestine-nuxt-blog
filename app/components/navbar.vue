@@ -1,25 +1,25 @@
 <template>
   <header v-if="!isMobile" class="py-4 mx-auto z-50 flex justify-center fixed inset-x-0 animate-slide-down">
     <div class="m-0 flex justify-center w-auto px-0">
-      <nav class="bg-white/70 rounded-full px-8 py-1 shadow-lg border backdrop-blur-lg border-white/90 w-auto">
+      <nav class="bg-paper/70 rounded-full px-8 py-1 shadow-lg border backdrop-blur-lg border-paper/90 w-auto">
         <ul class="flex flex-nowrap justify-center items-center text-center">
-          <li><NuxtLink to="/" :class="['flex items-center gap-2 px-5 py-2 rounded-full font-medium text-base transition-all duration-300', isActive('/') ? 'bg-[#FBF5FE] text-[#7E6AD0]' : 'text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]']"><img src="/images/svg/home.svg" alt="首页图标" class="w-5 h-5" />首页</NuxtLink></li>
-          <li><NuxtLink to="/learn" :class="['flex items-center gap-2 px-5 py-2 rounded-full font-medium text-base transition-all duration-300', isActive('/learn') ? 'bg-[#FBF5FE] text-[#7E6AD0]' : 'text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]']"><img src="/images/svg/learn.svg" alt="随笔图标" class="w-5 h-5" />随笔</NuxtLink></li>
-          <li><NuxtLink to="/myfriends" :class="['flex items-center gap-2 px-5 py-2 rounded-full font-medium text-base transition-all duration-300', isActive('/myfriends') ? 'bg-[#FBF5FE] text-[#7E6AD0]' : 'text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]']"><img src="/images/svg/friend.svg" alt="友人帐图标" class="w-5 h-5" />友人帐</NuxtLink></li>
-          <li><NuxtLink to="/about" :class="['flex items-center gap-2 px-5 py-2 rounded-full font-medium text-base transition-all duration-300', isActive('/about') ? 'bg-[#FBF5FE] text-[#7E6AD0]' : 'text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]']"><img src="/images/svg/about.svg" alt="关于我图标" class="w-5 h-5" />关于我</NuxtLink></li>
+          <li><NuxtLink to="/" :class="['flex items-center gap-2 px-5 py-2 rounded-full font-medium text-base transition-all duration-300', isActive('/') ? 'bg-accent-soft text-accent-deep' : 'text-ink hover:bg-accent-soft/60 hover:text-accent-ink']"><img src="/images/svg/home.svg" alt="首页图标" class="w-5 h-5" />首页</NuxtLink></li>
+          <li><NuxtLink to="/learn" :class="['flex items-center gap-2 px-5 py-2 rounded-full font-medium text-base transition-all duration-300', isActive('/learn') ? 'bg-accent-soft text-accent-deep' : 'text-ink hover:bg-accent-soft/60 hover:text-accent-ink']"><img src="/images/svg/learn.svg" alt="随笔图标" class="w-5 h-5" />随笔</NuxtLink></li>
+          <li><NuxtLink to="/myfriends" :class="['flex items-center gap-2 px-5 py-2 rounded-full font-medium text-base transition-all duration-300', isActive('/myfriends') ? 'bg-accent-soft text-accent-deep' : 'text-ink hover:bg-accent-soft/60 hover:text-accent-ink']"><img src="/images/svg/friend.svg" alt="友人帐图标" class="w-5 h-5" />友人帐</NuxtLink></li>
+          <li><NuxtLink to="/about" :class="['flex items-center gap-2 px-5 py-2 rounded-full font-medium text-base transition-all duration-300', isActive('/about') ? 'bg-accent-soft text-accent-deep' : 'text-ink hover:bg-accent-soft/60 hover:text-accent-ink']"><img src="/images/svg/about.svg" alt="关于我图标" class="w-5 h-5" />关于我</NuxtLink></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <div v-if="isMobile" class="z-40 fixed inset-x-0 top-0">
-    <nav class="bg-white/90 backdrop-blur-lg shadow-lg border-b border-white/50 w-full px-4 py-2 flex justify-between items-center">
-      <NuxtLink to="/" class="font-bold text-[#7E6AD0] text-lg">Lestine</NuxtLink>
-      <button @click="toggleDrawer" class="p-2 rounded-lg hover:bg-[#FBF5FE] transition-colors">
-        <svg v-if="!isDrawerOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#5B4B9E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <nav class="bg-paper/90 backdrop-blur-lg shadow-lg border-b border-paper/50 w-full px-4 py-2 flex justify-between items-center">
+      <NuxtLink to="/" class="font-bold text-accent-ink text-lg">Lestine</NuxtLink>
+      <button @click="toggleDrawer" class="p-2 rounded-lg hover:bg-accent-soft/60 transition-colors">
+        <svg v-if="!isDrawerOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
-        <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#5B4B9E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
@@ -27,19 +27,19 @@
 
     <div
       v-show="isDrawerOpen"
-      class="fixed inset-0 top-[52px] bg-black/50 z-30"
+      class="fixed inset-0 top-[52px] bg-ink/50 z-30"
       @click="closeDrawer"
     ></div>
 
     <div
-      class="fixed top-[52px] inset-x-0 bg-white/95 backdrop-blur-lg shadow-xl z-30 transform transition-all duration-300 origin-top"
+      class="fixed top-[52px] inset-x-0 bg-paper/95 backdrop-blur-lg shadow-xl z-30 transform transition-all duration-300 origin-top"
       :class="isDrawerOpen ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0'"
     >
       <ul class="flex flex-col ">
-        <li><NuxtLink to="/" @click="closeDrawer" :class="['flex gap-2 px-6 py-3 mx-2 rounded-full font-medium text-base transition-all duration-300 border-b border-gray-100 text-center', isActive('/') ? 'bg-[#FBF5FE] text-[#7E6AD0]' : 'text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]']"><img src="/images/svg/home.svg" alt="首页图标" class="w-5 h-5" />首页</NuxtLink></li>
-        <li><NuxtLink to="/learn" @click="closeDrawer" :class="['flex gap-2 px-6 py-3 mx-2 rounded-full font-medium text-base transition-all duration-300 border-b border-gray-100 text-center', isActive('/learn') ? 'bg-[#FBF5FE] text-[#7E6AD0]' : 'text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]']"><img src="/images/svg/learn.svg" alt="随笔图标" class="w-5 h-5" />随笔</NuxtLink></li>
-        <li><NuxtLink to="/myfriends" @click="closeDrawer" :class="['flex gap-2 px-6 py-3 mx-2 rounded-full font-medium text-base transition-all duration-300 border-b border-gray-100 text-center', isActive('/myfriends') ? 'bg-[#FBF5FE] text-[#7E6AD0]' : 'text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]']"><img src="/images/svg/friend.svg" alt="友人帐图标" class="w-5 h-5" />友人帐</NuxtLink></li>
-        <li><NuxtLink to="/about" @click="closeDrawer" :class="['flex gap-2 px-6 py-3 mx-2 rounded-full font-medium text-base transition-all duration-300 border-b border-gray-100 text-center', isActive('/about') ? 'bg-[#FBF5FE] text-[#7E6AD0]' : 'text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]']"><img src="/images/svg/about.svg" alt="关于我图标" class="w-5 h-5" />关于我</NuxtLink></li>
+        <li><NuxtLink to="/" @click="closeDrawer" :class="['flex gap-2 px-6 py-3 mx-2 rounded-full font-medium text-base transition-all duration-300 border-b border-line-subtle text-center', isActive('/') ? 'bg-accent-soft text-accent-deep' : 'text-ink hover:bg-accent-soft/60 hover:text-accent-ink']"><img src="/images/svg/home.svg" alt="首页图标" class="w-5 h-5" />首页</NuxtLink></li>
+        <li><NuxtLink to="/learn" @click="closeDrawer" :class="['flex gap-2 px-6 py-3 mx-2 rounded-full font-medium text-base transition-all duration-300 border-b border-line-subtle text-center', isActive('/learn') ? 'bg-accent-soft text-accent-deep' : 'text-ink hover:bg-accent-soft/60 hover:text-accent-ink']"><img src="/images/svg/learn.svg" alt="随笔图标" class="w-5 h-5" />随笔</NuxtLink></li>
+        <li><NuxtLink to="/myfriends" @click="closeDrawer" :class="['flex gap-2 px-6 py-3 mx-2 rounded-full font-medium text-base transition-all duration-300 border-b border-line-subtle text-center', isActive('/myfriends') ? 'bg-accent-soft text-accent-deep' : 'text-ink hover:bg-accent-soft/60 hover:text-accent-ink']"><img src="/images/svg/friend.svg" alt="友人帐图标" class="w-5 h-5" />友人帐</NuxtLink></li>
+        <li><NuxtLink to="/about" @click="closeDrawer" :class="['flex gap-2 px-6 py-3 mx-2 rounded-full font-medium text-base transition-all duration-300 border-b border-line-subtle text-center', isActive('/about') ? 'bg-accent-soft text-accent-deep' : 'text-ink hover:bg-accent-soft/60 hover:text-accent-ink']"><img src="/images/svg/about.svg" alt="关于我图标" class="w-5 h-5" />关于我</NuxtLink></li>
       </ul>
     </div>
   </div>

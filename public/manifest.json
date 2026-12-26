@@ -1,5 +1,7 @@
 {
  "name": "App",
+ "theme_color": "#fafaf8",
+ "background_color": "#fafaf8",
  "icons": [
   {
    "src": "\/android-icon-36x36.png",
