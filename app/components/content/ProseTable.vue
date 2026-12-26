@@ -1,5 +1,5 @@
 <template>
-  <div class="my-6 overflow-x-auto rounded-xl border border-[#7E6AD0]/15 shadow-sm">
+  <div class="my-6 overflow-x-auto rounded-xl border border-accent/15 shadow-sm">
     <table class="min-w-full text-sm">
       <slot />
     </table>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- 标题 -->
-    <h1 class="text-4xl font-bold text-center text-[#7E6AD0] tracking-[0.15em] mb-8">随笔</h1>
+    <h1 class="text-4xl font-bold text-center text-accent tracking-[0.15em] mb-8">随笔</h1>
 
     <!-- 分类筛选 -->
     <div v-if="categories && categories.length" class="flex flex-wrap items-center justify-center gap-2 mb-8">
@@ -10,13 +10,13 @@
     </div>
 
     <!-- 文章列表 -->
-    <div v-if="pending && !data" class="text-center text-gray-400 py-16">加载中…</div>
+    <div v-if="pending && !data" class="text-center text-ink-muted py-16">加载中…</div>
     <div v-else-if="error" class="text-center py-16">
-      <p class="text-gray-500 mb-4">加载失败，请稍后重试</p>
-      <button @click="refresh()" class="px-4 py-2 rounded-lg bg-[#7E6AD0] text-white hover:opacity-80 transition">重试</button>
+      <p class="text-ink-secondary mb-4">加载失败，请稍后重试</p>
+      <button @click="refresh()" class="px-4 py-2 rounded-lg bg-accent-ink text-accent-on hover:opacity-80 transition">重试</button>
     </div>
-    <div v-else-if="data && data.items.length === 0" class="text-center text-gray-400 py-16">暂无文章</div>
-    <div v-else class="flex flex-col divide-y divide-[#7E6AD0]/10">
+    <div v-else-if="data && data.items.length === 0" class="text-center text-ink-muted py-16">暂无文章</div>
+    <div v-else class="flex flex-col divide-y divide-accent/10">
       <articleCard v-for="post in data?.items" :key="post.id" :article="post" />
     </div>
 
@@ -25,16 +25,16 @@
       <button
         @click="gotoPage(page - 1)"
         :disabled="page <= 1"
-        class="px-3 h-9 rounded-lg bg-white/60 text-[#7E6AD0] text-sm border border-[#7E6AD0]/30 hover:bg-[#FBF5FE] transition disabled:opacity-40 disabled:cursor-not-allowed"
+        class="px-3 h-9 rounded-lg bg-paper/60 text-accent-ink text-sm border border-accent/30 hover:bg-accent-soft/60 transition disabled:opacity-40 disabled:cursor-not-allowed"
       >上一页</button>
       <template v-for="(p, i) in pageList" :key="i">
-        <span v-if="p === '...'" class="text-gray-400 px-1">…</span>
+        <span v-if="p === '...'" class="text-ink-muted px-1">…</span>
         <button v-else @click="gotoPage(p as number)" :class="pageBtnClass(p === page)">{{ p }}</button>
       </template>
       <button
         @click="gotoPage(page + 1)"
         :disabled="page >= totalPages"
-        class="px-3 h-9 rounded-lg bg-white/60 text-[#7E6AD0] text-sm border border-[#7E6AD0]/30 hover:bg-[#FBF5FE] transition disabled:opacity-40 disabled:cursor-not-allowed"
+        class="px-3 h-9 rounded-lg bg-paper/60 text-accent-ink text-sm border border-accent/30 hover:bg-accent-soft/60 transition disabled:opacity-40 disabled:cursor-not-allowed"
       >下一页</button>
     </div>
   </div>
@@ -71,13 +71,13 @@ const pageList = computed<(number | string)[]>(() => {
 
 function filterBtnClass(active: boolean) {
   return active
-    ? 'px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 bg-[#FBF5FE] text-[#7E6AD0]'
-    : 'px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 text-black hover:bg-[#FBF5FE] hover:text-[#7E6AD0]'
+    ? 'px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 bg-accent-soft text-accent-deep'
+    : 'px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 text-ink hover:bg-accent-soft/60 hover:text-accent-ink'
 }
 function pageBtnClass(active: boolean) {
   return active
-    ? 'w-9 h-9 rounded-lg bg-[#7E6AD0] text-white text-sm transition'
-    : 'w-9 h-9 rounded-lg bg-white/60 text-[#7E6AD0] text-sm border border-[#7E6AD0]/30 hover:bg-[#FBF5FE] transition'
+    ? 'w-9 h-9 rounded-lg bg-accent-ink text-accent-on text-sm transition'
+    : 'w-9 h-9 rounded-lg bg-paper/60 text-accent-ink text-sm border border-accent/30 hover:bg-accent-soft/60 transition'
 }
 
 function selectCategory(c: string) {

@@ -5,15 +5,15 @@
       :title="item.text"
       class="block truncate rounded-r py-1 pr-2 text-xs transition-colors duration-200"
       :class="activeId === item.id
-        ? 'bg-[#FBF5FE] font-medium text-[#7E6AD0]'
-        : 'text-gray-500 hover:bg-[#FBF5FE]/60 hover:text-[#7E6AD0]'"
+        ? 'bg-accent-soft font-medium text-accent-deep'
+        : 'text-ink-muted hover:bg-accent-soft/60 hover:text-accent-ink'"
       @click.prevent="emit('select', item.id)"
     >
       {{ item.text }}
     </a>
     <ul
       v-if="item.children?.length"
-      class="ml-2 border-l border-[#AC9EE5]/30 pl-2"
+      class="ml-2 border-l border-accent-bright/30 pl-2"
     >
       <TocNode
         v-for="child in item.children"

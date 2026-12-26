@@ -9,9 +9,9 @@ app: {
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: "msapplication-TileColor", content: "#ffffff" },
+        { name: "msapplication-TileColor", content: "#fafaf8" },
         { name: "msapplication-TileImage", content: "/ms-icon-144x144.png" },  
-        { name: "theme-color", content: "#ffffff" },
+        { name: "theme-color", content: "#fafaf8" },
       ],
       link: [
        { rel: "apple-touch-icon", sizes: "57x57", href: "/apple-icon-57x57.png" },
@@ -32,7 +32,7 @@ app: {
     }
   },
 
-  css: ['~/assets/fontstyle.css'],
+  css: ['~/assets/theme.css', '~/assets/fontstyle.css'],
 
   modules: [
     '@nuxtjs/tailwindcss',

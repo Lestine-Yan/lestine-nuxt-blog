@@ -1,5 +1,5 @@
 <template>
-  <tr class="transition-colors hover:bg-[#FBF5FE]">
+  <tr class="transition-colors hover:bg-accent-soft/50">
     <slot />
   </tr>
 </template>

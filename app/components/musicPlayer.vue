@@ -4,7 +4,7 @@
       <!-- 展开面板：锚在浮窗上方 -->
       <div
         v-if="expanded"
-        class="absolute bottom-14 left-0 w-[calc(100vw-2rem)] max-w-xs animate-pop-up rounded-2xl border border-white/90 bg-white/70 p-4 shadow-lg backdrop-blur-lg"
+        class="absolute bottom-14 left-0 w-[calc(100vw-2rem)] max-w-xs animate-pop-up rounded-2xl border border-paper/90 bg-paper/70 p-4 shadow-lg backdrop-blur-lg"
         role="region"
         aria-label="音乐播放器"
       >
@@ -27,24 +27,24 @@
           >
           <div class="min-w-0">
             <p class="truncate font-medium">{{ player.current.value?.title || '未在播放' }}</p>
-            <p class="truncate text-sm text-gray-500">{{ player.current.value?.artist }}</p>
+            <p class="truncate text-sm text-ink-muted">{{ player.current.value?.artist }}</p>
           </div>
         </div>
 
         <!-- 进度条（可拖拽）+ 双侧时间 -->
-        <div class="mt-3 flex items-center gap-2 text-xs text-gray-500">
+        <div class="mt-3 flex items-center gap-2 text-xs text-ink-muted">
           <span class="shrink-0 tabular-nums">{{ formatDuration(player.currentTime.value) }}</span>
           <div
             ref="barEl"
-            class="group relative h-1.5 flex-1 cursor-pointer rounded-full bg-[#7E6AD0]/15"
+            class="group relative h-1.5 flex-1 cursor-pointer rounded-full bg-accent/15"
             @pointerdown="onBarDown"
             @pointermove="onBarMove"
             @pointerup="onBarUp"
             @pointercancel="onBarUp"
           >
-            <div class="absolute inset-y-0 left-0 rounded-full bg-[#7E6AD0]" :style="{ width: progressPct }" />
+            <div class="absolute inset-y-0 left-0 rounded-full bg-accent" :style="{ width: progressPct }" />
             <div
-              class="absolute top-1/2 -ml-1.5 h-3 w-3 rounded-full bg-[#7E6AD0] opacity-0 transition-opacity group-hover:opacity-100"
+              class="absolute top-1/2 -ml-1.5 h-3 w-3 rounded-full bg-accent opacity-0 transition-opacity group-hover:opacity-100"
               :style="{ left: progressPct }"
             />
           </div>
@@ -52,19 +52,19 @@
         </div>
 
         <!-- 错误提示 -->
-        <p v-if="player.loadError.value" class="mt-2 text-xs text-red-400">{{ player.loadError.value }}</p>
+        <p v-if="player.loadError.value" class="mt-2 text-xs text-danger">{{ player.loadError.value }}</p>
 
         <!-- 按钮组 -->
         <div class="mt-3 flex items-center justify-between">
           <button
-            class="text-gray-600 transition hover:text-[#7E6AD0]"
+            class="text-ink-secondary transition hover:text-accent-ink"
             aria-label="上一首"
             @click="player.prev()"
           >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
           </button>
           <button
-            class="text-[#7E6AD0] transition hover:opacity-70"
+            class="text-accent-ink transition hover:opacity-70"
             aria-label="播放/暂停"
             @click="player.togglePlay()"
           >
@@ -72,14 +72,14 @@
             <svg v-else class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </button>
           <button
-            class="text-gray-600 transition hover:text-[#7E6AD0]"
+            class="text-ink-secondary transition hover:text-accent-ink"
             aria-label="下一首"
             @click="player.next()"
           >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
           </button>
           <button
-            class="text-gray-600 transition hover:text-[#7E6AD0]"
+            class="text-ink-secondary transition hover:text-accent-ink"
             aria-label="播放列表"
             @click="showPlaylist = !showPlaylist"
           >
@@ -88,16 +88,16 @@
           <NuxtLink
             v-if="player.current.value"
             :to="`/music/${player.current.value.id}`"
-            class="text-gray-600 transition hover:text-[#7E6AD0]"
+            class="text-ink-secondary transition hover:text-accent-ink"
             aria-label="查看歌曲感想"
           >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v10.55A4 4 0 1 0 11 17V7h6V3z"/></svg>
           </NuxtLink>
-          <span v-else class="inline-block h-5 w-5 text-gray-300" aria-hidden="true">
+          <span v-else class="inline-block h-5 w-5 text-ink-placeholder" aria-hidden="true">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v10.55A4 4 0 1 0 11 17V7h6V3z"/></svg>
           </span>
           <button
-            class="text-gray-600 transition hover:text-[#7E6AD0]"
+            class="text-ink-secondary transition hover:text-accent-ink"
             aria-label="收起播放器"
             @click="expanded = false"
           >
@@ -108,7 +108,7 @@
 
       <!-- 未激活态：封面小圆浮窗 -->
       <button
-        class="h-12 w-12 overflow-hidden rounded-full border border-white/90 bg-white/70 shadow-lg backdrop-blur-lg transition hover:scale-105 animate-disc-spin"
+        class="h-12 w-12 overflow-hidden rounded-full border border-paper/90 bg-paper/70 shadow-lg backdrop-blur-lg transition hover:scale-105 animate-disc-spin"
         :class="{ 'is-paused': !player.isPlaying.value }"
         aria-label="展开音乐播放器"
         @click="expanded = true"
